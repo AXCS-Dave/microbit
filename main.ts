@@ -1,0 +1,1 @@
+basic.showString("HELLO WORLD!")
