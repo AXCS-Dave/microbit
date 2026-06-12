@@ -1,1 +1,1 @@
-<xml xmlns="https://developers.google.com/blockly/xml"><variables></variables><block type="pxt-on-start" id="jRBj*I@|.Cfi0geK)*`#" x="0" y="0"><statement name="HANDLER"><block type="device_print_message" id="+p`/F)Q:?B866BGr$o0C"><value name="text"><shadow type="text" id="~rOmlPQud=b4NQVN|,,g"><field name="TEXT">HELLO WORLD!</field></shadow></value></block></statement></block></xml>
+<xml xmlns="https://developers.google.com/blockly/xml"><variables></variables><block type="pxt-on-start" id="vAA7za+XI[I[6_oGhCxu" x="0" y="0"></block></xml>
