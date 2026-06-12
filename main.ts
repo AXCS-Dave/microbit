@@ -1,74 +1,44 @@
-// Maqueen v5 - Alpha shape in MakeCode JavaScript
-// Total path = 1.2m
+// Maqueen v5 - Simple path
+// Install Maqueen extension first!
 
-// --- Tuning constants ---
-const SPEED = 150        // 0-255
-const MS_PER_M = 2000    // ms to travel 1 metre (calibrate this!)
-const MS_PER_360 = 2000  // ms for full rotation (calibrate this!)
+const SPEED = 150
+const MS_PER_M = 2000    // calibrate: time for 1 metre
+const MS_PER_90 = 500    // calibrate: time for 90° turn
 
-// --- Motor control (Maqueen v5 I2C) ---
-function motorRun(leftDir: number, leftSpd: number, rightDir: number, rightSpd: number) {
-    let buf = pins.createBuffer(5)
-    buf[0] = 0x00
-    buf[1] = leftDir
-    buf[2] = leftSpd
-    buf[3] = rightDir
-    buf[4] = rightSpd
-    pins.i2cWriteBuffer(0x10, buf)
+function fd(cm: number) {
+    maqueen.motorRun(maqueen.Motors.All, maqueen.Dir.CW, SPEED)
+    basic.pause((cm / 100) * MS_PER_M)
+    maqueen.motorStop(maqueen.Motors.All)
+    basic.pause(150)
 }
 
-function stop() {
-    motorRun(0, 0, 0, 0)
+function lt() {
+    maqueen.motorRun(maqueen.Motors.M1, maqueen.Dir.CCW, SPEED)
+    maqueen.motorRun(maqueen.Motors.M2, maqueen.Dir.CW, SPEED)
+    basic.pause(MS_PER_90)
+    maqueen.motorStop(maqueen.Motors.All)
+    basic.pause(150)
 }
 
-function driveForward(metres: number) {
-    motorRun(0, SPEED, 0, SPEED)
-    basic.pause(metres * MS_PER_M)
-    stop()
-    basic.pause(100)
+function rt() {
+    maqueen.motorRun(maqueen.Motors.M1, maqueen.Dir.CW, SPEED)
+    maqueen.motorRun(maqueen.Motors.M2, maqueen.Dir.CCW, SPEED)
+    basic.pause(MS_PER_90)
+    maqueen.motorStop(maqueen.Motors.All)
+    basic.pause(150)
 }
 
-function turnLeft(degrees: number) {
-    motorRun(1, SPEED, 0, SPEED)  // left backward, right forward
-    basic.pause((degrees / 360) * MS_PER_360)
-    stop()
-    basic.pause(100)
-}
-
-function turnRight(degrees: number) {
-    motorRun(0, SPEED, 1, SPEED)  // left forward, right backward
-    basic.pause((degrees / 360) * MS_PER_360)
-    stop()
-    basic.pause(100)
-}
-
-// --- Alpha shape ---
-// Part 1: loop (~0.7m, 8 segments of 0.0875m + 45° turn each)
-// Part 2: right tail leg (0.25m)
-// Part 3: left tail leg (0.25m)
-// Total = 1.2m
-
-basic.showArrow(ArrowNames.North)
-basic.pause(1000)
-basic.clearScreen()
-
-// Loop (circle approximated with 8 steps)
-for (let i = 0; i < 8; i++) {
-    driveForward(0.0875)
-    turnLeft(45)
-}
-
-// Reorient for the tail: turn right 45°
-turnRight(45)
-
-// Right leg of tail
-driveForward(0.25)
-
-// Pivot to draw left leg (120° left = V shape)
-turnLeft(120)
-
-// Left leg of tail
-driveForward(0.25)
-
-stop()
-basic.showIcon(IconNames.Yes)
+// --- Path ---
+fd(70)   // forward 70cm
+lt()     // left 90°
+fd(20)   // forward 20cm
+rt()     // right 90°
+fd(40)   // forward 40cm
+rt()     // right 90°
+fd(20)   // forward 20cm
+rt()     // right 90°
+fd(40)   // forward 40cm
+rt()     // right 90°
+fd(20)   // forward 20cm
+lt()     // left 90°
+fd(80)   // forward 80cm
